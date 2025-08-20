@@ -21,6 +21,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        //configuramos el fillable con los nuevos datos de la migración
+        'is_admin',
+        'phone',
+        'professional_url',
+        'photo_path',
     ];
 
     /**

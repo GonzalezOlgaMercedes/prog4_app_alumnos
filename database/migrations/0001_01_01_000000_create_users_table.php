@@ -17,6 +17,11 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            //Configuramos los campos adicionales is_admin, phone, professional_url, photo_path
+            $table->boolean('is_admin')->default(false);
+            $table->string('phone')->nullable();
+            $table->string('professional_url');
+            $table->string('photo_path');
             $table->rememberToken();
             $table->timestamps();
         });
