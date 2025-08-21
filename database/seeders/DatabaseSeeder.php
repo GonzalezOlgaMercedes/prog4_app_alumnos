@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,12 +13,16 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-    {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+    { 
+        //creamos un usuario administrador por defecto
+        User::create([
+            'name' => 'Administrador Sistema',
+            'email' => 'admin@admin.com',
+            'password' => Hash::make('admin'),
+            'is_admin' => true,
+            'phone' => '1234567890',
+            'professional_url' => 'https://www.linkedin.com/in/testuser',
+            'photo_path' => 'https://okdiario.com/img/2021/07/09/asi-se-reproducen-las-tortugas-terrestres-y-marinas.jpg',
         ]);
     }
 }
